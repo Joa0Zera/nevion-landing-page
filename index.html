@@ -483,11 +483,15 @@ section{position:relative;padding:120px 0;}
 }
 
 /* ============ Depoimentos ============ */
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-@media (max-width:900px){ .testi-grid{grid-template-columns:1fr;} }
+.testi-marquee{overflow:hidden;position:relative;margin:0 -20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.testi-track{display:flex;gap:24px;width:max-content;padding:4px 20px;animation:testi-scroll 62s linear infinite;}
+.testi-track:hover{animation-play-state:paused;}
+@keyframes testi-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion: reduce){ .testi-track{animation:none;} }
 .testi-card{
   background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
   padding:32px 28px;
+  width:320px;flex:0 0 320px;
   transition:transform .4s var(--ease), border-color .4s var(--ease);
 }
 .testi-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.16);}
@@ -908,29 +912,167 @@ footer{padding:72px 0 32px;border-top:1px solid var(--border);}
       <h2>O que dizem sobre a Nevion</h2>
       <p>Feedback de clientes que confiaram na Nevion para elevar sua presença digital.</p>
     </div>
-    <div class="testi-grid">
-      <div class="testi-card" data-reveal="up">
-        <div class="testi-stars">★★★★★</div>
-        <p class="quote">"O resultado ficou muito acima do que eu esperava. A página passa uma autoridade que meu negócio nunca teve antes."</p>
-        <div class="testi-person">
-          <div class="testi-avatar">R</div>
-          <div><strong>Rafael Mendes</strong><span>Gestor de Tráfego</span></div>
+    <div class="testi-marquee" data-reveal="up">
+      <div class="testi-track">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"O resultado ficou muito acima do que eu esperava. A página passa uma autoridade que meu negócio nunca teve antes."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">R</div>
+            <div><strong>Rafael Mendes</strong><span>Gestor de Tráfego</span></div>
+          </div>
         </div>
-      </div>
-      <div class="testi-card" data-reveal="up" data-delay="80">
-        <div class="testi-stars">★★★★★</div>
-        <p class="quote">"Da primeira reunião até a entrega, tudo foi muito claro. O site converteu muito mais do que o anterior."</p>
-        <div class="testi-person">
-          <div class="testi-avatar">C</div>
-          <div><strong>Camila Duarte</strong><span>Clínica Odontológica</span></div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Da primeira reunião até a entrega, tudo foi muito claro. O site converteu muito mais do que o anterior."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">C</div>
+            <div><strong>Camila Duarte</strong><span>Clínica Odontológica</span></div>
+          </div>
         </div>
-      </div>
-      <div class="testi-card" data-reveal="up" data-delay="160">
-        <div class="testi-stars">★★★★★</div>
-        <p class="quote">"Time extremamente atento aos detalhes. A plataforma ficou rápida, bonita e muito fácil de usar."</p>
-        <div class="testi-person">
-          <div class="testi-avatar">L</div>
-          <div><strong>Lucas Andrade</strong><span>Fundador de SaaS</span></div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Time extremamente atento aos detalhes. A plataforma ficou rápida, bonita e muito fácil de usar."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">L</div>
+            <div><strong>Lucas Andrade</strong><span>Fundador de SaaS</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Depois do novo site, a agenda da clínica encheu. Os pacientes comentam que a página passa muita confiança."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">M</div>
+            <div><strong>Mariana Costa</strong><span>Clínica de Estética</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Processo rápido e sem enrolação. Em poucos dias já estava com a landing page no ar e recebendo contatos."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">B</div>
+            <div><strong>Bruno Ferreira</strong><span>Loja Virtual</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"O site ficou com a cara da clínica. Hoje é a primeira coisa que mostro pra quem pergunta sobre harmonização facial."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">F</div>
+            <div><strong>Fernanda Lima</strong><span>Harmonização Facial</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Suporte excelente mesmo depois da entrega. Qualquer ajuste que pedi foi resolvido rápido."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">D</div>
+            <div><strong>Diego Souza</strong><span>Consultoria Empresarial</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Recomendo de olhos fechados. Entenderam exatamente o que a clínica precisava para atrair mais pacientes."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">P</div>
+            <div><strong>Patrícia Alves</strong><span>Clínica de Estética</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"A plataforma que desenvolveram pra gente é rápida e escalou sem problema nenhum com o crescimento da base de usuários."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">T</div>
+            <div><strong>Thiago Ramos</strong><span>Fundador de Startup</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Site institucional ficou muito profissional. Passa exatamente a seriedade que o escritório precisava transmitir."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">J</div>
+            <div><strong>Juliana Prado</strong><span>Escritório de Advocacia</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"O resultado ficou muito acima do que eu esperava. A página passa uma autoridade que meu negócio nunca teve antes."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">R</div>
+            <div><strong>Rafael Mendes</strong><span>Gestor de Tráfego</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Da primeira reunião até a entrega, tudo foi muito claro. O site converteu muito mais do que o anterior."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">C</div>
+            <div><strong>Camila Duarte</strong><span>Clínica Odontológica</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Time extremamente atento aos detalhes. A plataforma ficou rápida, bonita e muito fácil de usar."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">L</div>
+            <div><strong>Lucas Andrade</strong><span>Fundador de SaaS</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Depois do novo site, a agenda da clínica encheu. Os pacientes comentam que a página passa muita confiança."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">M</div>
+            <div><strong>Mariana Costa</strong><span>Clínica de Estética</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Processo rápido e sem enrolação. Em poucos dias já estava com a landing page no ar e recebendo contatos."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">B</div>
+            <div><strong>Bruno Ferreira</strong><span>Loja Virtual</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"O site ficou com a cara da clínica. Hoje é a primeira coisa que mostro pra quem pergunta sobre harmonização facial."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">F</div>
+            <div><strong>Fernanda Lima</strong><span>Harmonização Facial</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Suporte excelente mesmo depois da entrega. Qualquer ajuste que pedi foi resolvido rápido."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">D</div>
+            <div><strong>Diego Souza</strong><span>Consultoria Empresarial</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Recomendo de olhos fechados. Entenderam exatamente o que a clínica precisava para atrair mais pacientes."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">P</div>
+            <div><strong>Patrícia Alves</strong><span>Clínica de Estética</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"A plataforma que desenvolveram pra gente é rápida e escalou sem problema nenhum com o crescimento da base de usuários."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">T</div>
+            <div><strong>Thiago Ramos</strong><span>Fundador de Startup</span></div>
+          </div>
+        </div>
+        <div class="testi-card" aria-hidden="true">
+          <div class="testi-stars">★★★★★</div>
+          <p class="quote">"Site institucional ficou muito profissional. Passa exatamente a seriedade que o escritório precisava transmitir."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">J</div>
+            <div><strong>Juliana Prado</strong><span>Escritório de Advocacia</span></div>
+          </div>
         </div>
       </div>
     </div>
